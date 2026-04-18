@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskAI - Intelligent Task Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Use Lucide for icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Animated Background Elements -->
+  <div class="bg-animated">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="glass">
+    <div class="container flex justify-between items-center">
+      <div class="brand flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+        <i data-lucide="check-circle" class="text-primary"></i>
+        <span class="brand-text">TaskAI</span>
+      </div>
+      <div class="nav-links flex items-center gap-4">
+        <select id="demo-mode-select" class="input-field bg-transparent border-primary text-small" style="padding: 0.3rem; border-radius: 4px;" onchange="loadDemoMode(this.value)">
+          <option value="" disabled selected>Load Demo Scenario</option>
+          <option value="student">1. Student Mode</option>
+          <option value="professional">2. Working Professional</option>
+          <option value="heavy">3. Heavy Workload</option>
+          <option value="balanced">4. Balanced Productivity</option>
+          <option value="low">5. Low Activity</option>
+        </select>
+        <a href="#" onclick="navigateTo('home')">Home</a>
+        <a href="#" onclick="navigateTo('about')">About</a>
+        <span id="guest-links">
+          <a href="#" onclick="navigateTo('login')">Login</a>
+          <button class="btn-primary" onclick="navigateTo('signup')">Sign Up</button>
+        </span>
+        <span id="user-links" class="hidden">
+          <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+          <button class="btn-secondary" onclick="logout()">Logout</button>
+        </span>
+        <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="app">
+    
+    <!-- Home Page -->
+    <section id="page-home" class="page active animate-fade-in">
+      <div class="container hero">
+        <h1 class="hero-title">Manage Tasks with <span class="text-primary">Emergent Intelligence</span></h1>
+        <p class="hero-desc">Experience the future of productivity. Let our AI analyze your workload, suggest priorities, and automatically organize your tasks.</p>
+        <div class="flex gap-4 justify-center mt-8">
+          <button class="btn-primary large-btn" onclick="navigateTo('signup')">Get Started Free <i data-lucide="arrow-right" class="ml-2"></i></button>
+          <button class="btn-secondary large-btn" onclick="navigateTo('about')">Learn More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="page-about" class="page animate-fade-in">
+      <div class="container about-container">
+        <h1>About TaskAI</h1>
+        <div class="glass card p-8 mt-4">
+          <h2 class="text-primary mb-4">How the AI Works</h2>
+          <ul class="feature-list">
+            <li><strong>Natural Language Processing:</strong> Simply type "Finish project tomorrow" and the system extracts the deadline automatically.</li>
+            <li><strong>Workload Prediction:</strong> The AI constantly analyzes your pending tasks to warn you when your schedule is getting too packed.</li>
+            <li><strong>Daily Summaries:</strong> Get encouraging summaries that reflect on what you've achieved today.</li>
+            <li><strong>Smart Priority:</strong> Tasks with approaching deadlines are automatically bumped up in priority.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth Pages (Login / Signup toggle) -->
+    <section id="page-login" class="page animate-fade-in flex items-center justify-center min-h-80">
+      <div class="glass card auth-card">
+        <h2 class="text-center mb-6">Welcome Back</h2>
+        <div id="login-error" class="error-msg hidden"></div>
+        <form id="login-form" class="flex-col gap-4">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="login-email" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="login-password" required>
+          </div>
+          <button type="submit" class="btn-primary w-full mt-4">Login</button>
+        </form>
+        <p class="text-center mt-6 text-secondary">
+          Don't have an account? <a href="#" class="text-primary" onclick="navigateTo('signup')">Sign up</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="page-signup" class="page animate-fade-in flex items-center justify-center min-h-80">
+      <div class="glass card auth-card">
+        <h2 class="text-center mb-6">Create Account</h2>
+        <div id="signup-error" class="error-msg hidden"></div>
+        <form id="signup-form" class="flex-col gap-4">
+          <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="signup-name" required>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="signup-email" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" required>
+          </div>
+          <button type="submit" class="btn-primary w-full mt-4">Sign Up</button>
+        </form>
+        <p class="text-center mt-6 text-secondary">
+          Already have an account? <a href="#" class="text-primary" onclick="navigateTo('login')">Login</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="page-dashboard" class="page animate-fade-in">
+      <div class="container dashboard-layout">
+        
+        <!-- Sidebar (AI Suggestions) -->
+        <aside class="dashboard-sidebar flex-col gap-4">
+          
+          <div id="demo-mode-display" class="glass card p-4 text-center hidden" style="border-color: var(--primary-color);">
+            <span class="text-small uppercase text-primary font-bold">Current Demo Mode</span>
+            <div id="demo-mode-name" class="font-bold mt-1">None</div>
+            <button class="btn-secondary w-full mt-3 text-small" onclick="resetDemo()">Reset Demo</button>
+          </div>
+
+          <div class="glass card p-6">
+            <h3 class="flex items-center gap-2 mb-4"><i data-lucide="target" class="text-primary"></i> Daily Summary</h3>
+            <p id="daily-summary-text" class="text-secondary">Loading...</p>
+          </div>
+
+          <div class="glass card p-6">
+            <h3 class="flex items-center gap-2 mb-4"><i data-lucide="lightbulb" class="text-warning"></i> Smart Suggestions</h3>
+            <div class="mb-2">
+              <span class="text-small uppercase text-secondary">Workload</span>
+              <div id="workload-status" class="font-bold">Analyzing...</div>
+            </div>
+            <p id="suggestion-text" class="text-secondary">Loading suggestions...</p>
+          </div>
+        </aside>
+
+        <!-- Main Task Area -->
+        <main class="dashboard-main">
+          
+          <!-- Task Input Form -->
+          <div class="glass card p-6 mb-6">
+            <h3 class="flex items-center gap-2 mb-4"><i data-lucide="sparkles" class="text-primary"></i> Create Task</h3>
+            <form id="task-form" class="flex gap-2">
+              <input type="text" id="task-input" placeholder='Try "Submit report tomorrow"' class="flex-1 input-field" required>
+              <button type="submit" class="btn-primary flex items-center justify-center px-6"><i data-lucide="send"></i></button>
+            </form>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+            <input type="text" id="search-input" placeholder="Search tasks..." class="input-field w-full md-w-auto flex-1">
+            <div class="flex gap-2 filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="pending">Pending</button>
+              <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <!-- Task List -->
+          <div id="task-list" class="task-grid">
+            <!-- Tasks injected via JS -->
+          </div>
+
+        </main>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
